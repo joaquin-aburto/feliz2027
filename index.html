@@ -218,11 +218,11 @@ requestAnimationFrame(cuadro);
 let puntos=[],confeti=[],turno=0,relojes=[];
 function formar(frase){
   const o=document.createElement('canvas'),q=o.getContext('2d');o.width=W;o.height=H;
-  const lin=frase.split('|'),largo=Math.max(...lin.map(l=>l.length));
-  const tam=Math.min(150,W*1.5/largo);
+  const lin=frase.split('|');q.font='900 100px Georgia,serif';
+  const tam=Math.min(150,H*.6/lin.length,W*.9/Math.max(...lin.map(l=>q.measureText(l).width))*100);
   q.font='900 '+tam+'px Georgia,serif';q.textAlign='center';q.textBaseline='middle';q.fillStyle='#fff';
   lin.forEach((l,i)=>q.fillText(l,W/2,H*.4+(i-(lin.length-1)/2)*tam*1.15,W*.94));
-  const d=q.getImageData(0,0,W,H).data,paso=W<600?4:6,prev=puntos;puntos=[];
+  const d=q.getImageData(0,0,W,H).data,paso=W<600?3:6,prev=puntos;puntos=[];
   for(let y=0;y<H;y+=paso)for(let px=0;px<W;px+=paso)if(d[(y*W+px)*4+3]>128){
     const a=prev[puntos.length];
     puntos.push({x:a?a.x:Math.random()*W,y:a?a.y:Math.random()*H,tx:px,ty:y,c:azar(['#ffd77a','#fff6c9','#f3c58f'])});
@@ -242,7 +242,7 @@ function granFinal(){
   const capa=document.querySelectorAll('section');
   capa.forEach(e=>{e.style.transition='opacity .8s';e.style.opacity=0;e.style.pointerEvents='none'});
   lluvia(W<600?140:260);show(20);
-  ['¡Feliz|2027!','Salud|y amor','Que no|falte el pan','Familia|Aburto|Sánchez'].forEach((f,i)=>relojes.push(setTimeout(()=>formar(f),i*2600)));
+  ['¡Feliz|2027!','Salud|y amor','Que no|falte|el pan','Familia|Aburto|Sánchez'].forEach((f,i)=>relojes.push(setTimeout(()=>formar(f),i*2600)));
   relojes.push(setTimeout(()=>{puntos=[];capa.forEach(e=>{e.style.opacity=1;e.style.pointerEvents=''})},11500));
 }
 // fiesta: cañones de confeti, corazones, ondas y sacudida
